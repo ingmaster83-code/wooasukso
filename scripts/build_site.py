@@ -93,7 +93,7 @@ def load():
         feats = [k for k, _ in FEATS if flag(d.get(k))]
         ps.append(dict(id=r["id"], name=name, addr=(r["a"] + (" " + r["a2"] if r["a2"] else "")).strip(), sido=sido, sgg=sgg, x=r["x"], y=r["y"], mod=r["mod"], typ=classify(name, r["c3"]),
                        rc=rc, rt=one(d.get("rt")), ci=ci, co=co, rf=rf, ck=one(d.get("ck")), sf=one(d.get("sf")), fp=one(d.get("fp")), pl=one(d.get("pl")), pu=one(d.get("pu")), ic=one(d.get("ic")),
-                       ru=(d.get("ru") or "").strip(), feats=feats))
+                       ru=(d.get("ru") or "").strip(), rsv=one(d.get("x_reservationlodging")), feats=feats))
     return ps, len(rows)
 
 
@@ -136,7 +136,7 @@ def page_place(p, by_sgg, hubs_ok):
         lead.append("체크인은 %s%s입니다." % (esc(p["ci"]), (", 체크아웃은 %s" % esc(p["co"])) if p["co"] else ""))
     feats = [FNAME[k] for k in p["feats"]]
     rows = [("숙소 유형", p["typ"]), ("객실 수", (p["rc"] + "실") if p["rc"] else ""), ("객실 유형", p["rt"]), ("체크인", p["ci"]), ("체크아웃", p["co"]), ("객실 내 취사", p["ck"]),
-            ("편의시설", ", ".join(feats)), ("기타 부대시설", p["sf"]), ("식음료장", p["fp"]), ("주차", p["pl"]), ("픽업", p["pu"]), ("문의 전화", p["ic"]), ("주소", p["addr"])]
+            ("편의시설", ", ".join(feats)), ("기타 부대시설", p["sf"]), ("식음료장", p["fp"]), ("주차", p["pl"]), ("픽업", p["pu"]), ("예약 안내", p["rsv"]), ("문의 전화", p["ic"]), ("주소", p["addr"])]
     tbl = '<div class="tbl-wrap"><table class="tbl">%s</table></div>' % "".join("<tr><th>%s</th><td>%s</td></tr>" % (a, esc(b)) for a, b in rows if b)
     body = ['<div class="page-head"><h1>%s</h1><p>%s</p></div>' % (esc(p["name"]), esc(" · ".join(x for x in (region, p["typ"]) if x))), '<p class="lead">%s</p>' % " ".join(lead), ad(), tbl]
     if p["rf"]:

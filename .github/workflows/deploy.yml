@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '45 20 * * *'   # 매일 KST 05:45 — TourAPI 숙박 목록·상세 수집 (여행코스 05:00·우아메뉴 05:30 뒤, 일일 한도 공유)
+    - cron: '10 20 * * *'   # 매일 KST 05:10 — TourAPI 숙박 수집(일일 한도 공유: 코스→레포츠 600→숙소 700→메뉴 1400) 뒤, 일일 한도 공유)
   workflow_dispatch:
 
 permissions:
@@ -30,7 +30,7 @@ jobs:
         if: github.event_name != 'push'
         env:
           API_KEY: ${{ secrets.API_KEY }}
-          DAILY_BUDGET: '1000'
+          DAILY_BUDGET: '700'
         run: python scripts/fetch_data.py
         continue-on-error: true
       - name: Commit new data
